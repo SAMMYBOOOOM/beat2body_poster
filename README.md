@@ -18,7 +18,7 @@ Size: 122 x 91 cm, `scale=1.2` (body text 30 pt).
 | `poster.tex` | the poster |
 | `beamerthemegemini.sty`, `beamercolorthememsu.sty` | Gemini theme with the MSU colours |
 | `figures/pipeline_pose.png` | Figure 1: video frame, pose estimator, cleaned skeleton |
-| `figures/architecture.pdf` | Figure 2: the denoiser |
+| `figures/architecture.pdf` | Figure 2: the generation model |
 | `figures/results_runs.png` | Figure 3: realism and speed across runs |
 | `figures/filmstrip.png` | Figure 4: real vs generated dance |
 | `figures/guidance_sweep.png` | alternative to Figure 4 (commented out in `poster.tex`) |
