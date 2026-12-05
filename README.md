@@ -1,92 +1,35 @@
-# Gemini [![Build Status](https://github.com/anishathalye/gemini/workflows/CI/badge.svg)](https://github.com/anishathalye/gemini/actions?query=workflow%3ACI)
+# Beat2Body poster (ELEC/COMP 576, Fall 2026)
 
-Gemini is a modern LaTeX [beamerposter] theme.
+Poster for **Beat2Body: Music- and Genre-Conditioned 2D Dance Generation**
+(YinHsuan Hsu, Yi Xin, Sizhe Zhang). Code and data: <https://github.com/novaz03/beat2body>.
 
-<p align="center">
-<a href="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-gemini.pdf">
-<img src="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-gemini-small.png">
-</a>
-</p>
+## Build
 
-If you're looking for a beamer presentation theme, take a look at [Auriga].
+Compile `poster.tex` with **LuaLaTeX**, twice (Overleaf: set the compiler to LuaLaTeX). The theme needs the
+[Raleway](https://fonts.google.com/specimen/Raleway) and [Lato](https://fonts.google.com/specimen/Lato) fonts
+(both preinstalled on Overleaf). Locally: `latexmk -lualatex poster.tex`.
 
-## Dependencies
+Size: 122 x 91 cm, `scale=1.2` (body text 30 pt).
 
-* A TeX installation that includes [LuaTeX]
-    * You also need `latexmk` if you want to use the provided `Makefile`
-* LaTeX package dependencies including beamerposter (these usually come with
-  your TeX installation, but if not, you can get them from [CTAN])
-* [Raleway] and [Lato], which are both available under Open Font License
+## Layout
 
-## Usage
+| Path | Content |
+|---|---|
+| `poster.tex` | the poster |
+| `beamerthemegemini.sty`, `beamercolorthememsu.sty` | Gemini theme with the MSU colours |
+| `figures/pipeline_pose.png` | Figure 1: video frame, pose estimator, cleaned skeleton |
+| `figures/architecture.pdf` | Figure 2: the denoiser |
+| `figures/results_runs.png` | Figure 3: realism and speed across runs |
+| `figures/filmstrip.png` | Figure 4: real vs generated dance |
+| `figures/guidance_sweep.png` | alternative to Figure 4 (commented out in `poster.tex`) |
+| `logos/logo.png`, `demonstration/qrcode.png` | Rice logo, QR code to the videos |
 
-1. Copy the files in this repository (or clone the repository)
+All figures are generated in the code repository by `python reports/poster/make_figures.py`; Figure 2 is a TikZ
+drawing (`reports/poster/figures/architecture.tex`) compiled to PDF there. To update a figure, regenerate it there
+and copy it into `figures/`. Numbers on the poster come from `reports/2026-12-01_report/` and `docs/MODELS.md` in
+that repository.
 
-1. In `poster.tex`, set up your paper size, column layout, and scale the
-   content as necessary
+## Credits
 
-1. Make a copy of `beamercolorthemegemini.sty`, update the `\usecolortheme`
-   line in `poster.tex`, and theme the poster to your liking (optional, but
-   highly recommended)
-
-1. Run `make` to build your poster
-
-## FAQ
-
-See the [FAQ] in the Wiki for answers to frequently asked questions such as how
-to add an institution logo to the poster.
-
-## Themes
-
-Gemini currently includes three color themes:
-
-* `gemini` (default)
-* `mit`
-* `labsix`
-
-The alternative themes are intended to be inspiration for you to make your own
-color theme. You're highly recommended to make your own color theme (it's
-really easy!) or use the default Gemini theme.
-
-### MIT theme
-
-<p align="center">
-<a href="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-mit.pdf">
-<img src="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-mit-small.png">
-</a>
-</p>
-
-### LabSix theme
-
-<p align="center">
-<a href="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-labsix.pdf">
-<img src="https://raw.githubusercontent.com/anishathalye/assets/master/gemini/poster-labsix-small.png">
-</a>
-</p>
-
-## Design goals
-
-* **Minimal**: clean and easy to read, so that the emphasis is on the content
-* **Batteries included**: works and looks good out of the box
-* **Easy theming**: easy to create and use a new color theme
-
-## Contributing
-
-Contributions to Gemini such as bug reports, new themes, and new poster
-components are greatly appreciated! Given the subjective nature of design,
-you're encouraged to open an issue or pull request early to get feedback before
-investing a lot of time in implementing a new feature.
-
-## License
-
-Copyright (c) 2018-2022 Anish Athalye. Released under the MIT License. See
-[LICENSE.md][license] for details.
-
-[beamerposter]: https://github.com/deselaers/latex-beamerposter
-[Auriga]: https://github.com/anishathalye/auriga
-[LuaTeX]: http://www.luatex.org/
-[CTAN]: https://ctan.org/
-[Raleway]: https://www.fontsquirrel.com/fonts/raleway
-[Lato]: https://www.fontsquirrel.com/fonts/lato
-[license]: LICENSE.md
-[FAQ]: https://github.com/anishathalye/gemini/wiki/FAQ
+Template: [Gemini](https://github.com/anishathalye/gemini) beamerposter theme by Anish Athalye, MIT licence
+(`LICENSE.md`).
